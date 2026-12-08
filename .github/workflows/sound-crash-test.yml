@@ -1,0 +1,91 @@
+name: Throwaway render-complete sound crash test
+
+on:
+  push:
+    branches:
+      - sound-crash-test
+  workflow_dispatch:
+
+jobs:
+  sound-test:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: 'recursive'
+      - name: Calculate PACBOY_PACKAGES
+        shell: bash
+        run: ./scripts/msys2-install-dependencies.sh
+      - name: Setup MSYS2 Environment
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: libxml2
+          pacboy: ${{ env.PACBOY_PACKAGES }} gdb:p
+      - name: Install Mesa
+        uses: ssciwr/setup-mesa-dist-win@v3
+        with:
+          version: '22.1.7'
+          build-type: 'release-mingw'
+      - name: Install a virtual audio device
+        uses: LABSN/sound-ci-helpers@v1
+      - name: List audio devices
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_SoundDevice | Format-Table Name, Status, Manufacturer
+          Get-Service Audiosrv, AudioEndpointBuilder | Format-Table Name, Status
+      - name: Build OpenSCAD (GUI, with debug info)
+        run: |
+          mkdir build && cd build
+          cmake .. -G"Ninja" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DEXPERIMENTAL=ON -DSNAPSHOT=ON -DENABLE_TESTS=OFF
+          cmake --build . -j4
+      - name: Write test model
+        run: |
+          cat > build/sound-test.scad <<'EOF'
+          // New random resolution on every render, so each F6 does real work.
+          n = 24 + floor(rands(0, 40, 1)[0]);
+          difference() {
+            color("red") cube(10);
+            color("blue") sphere(10, $fn = n);
+          }
+          EOF
+      - name: Run renders with sound (under gdb)
+        run: |
+          cd build
+          mkdir -p logs
+          for i in $(seq 1 15); do
+            echo "=== sound run $i"
+            OPENSCAD_SOUND_TEST_LOG=logs/sound-$i.progress OPENSCAD_SOUND_TEST=40 timeout 300 gdb -q -batch \
+              -ex "set pagination off" -ex run -ex "thread apply all bt" \
+              --args ./openscad.exe sound-test.scad > logs/sound-$i.log 2>&1 && rc=0 || rc=$?
+            done_count=$(grep -c "SOUND_TEST render done" logs/sound-$i.progress || true)
+            signal=$(grep -m1 -E "received signal|exited with code|exited normally" logs/sound-$i.log || true)
+            echo "run $i: rc=$rc renders=$done_count $signal" | tee -a logs/summary.txt
+          done
+      - name: Control runs without sound (under gdb)
+        run: |
+          cd build
+          for i in $(seq 1 5); do
+            echo "=== nosound run $i"
+            OPENSCAD_SOUND_TEST_LOG=logs/nosound-$i.progress OPENSCAD_SOUND_TEST=40 OPENSCAD_SOUND_TEST_NOSOUND=1 timeout 300 gdb -q -batch \
+              -ex "set pagination off" -ex run -ex "thread apply all bt" \
+              --args ./openscad.exe sound-test.scad > logs/nosound-$i.log 2>&1 && rc=0 || rc=$?
+            done_count=$(grep -c "SOUND_TEST render done" logs/nosound-$i.progress || true)
+            signal=$(grep -m1 -E "received signal|exited with code|exited normally" logs/nosound-$i.log || true)
+            echo "nosound run $i: rc=$rc renders=$done_count $signal" | tee -a logs/summary.txt
+          done
+      - name: Summary
+        if: ${{ always() }}
+        run: cat build/logs/summary.txt || true
+      - name: Upload logs
+        uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: sound-test-logs
+          path: build/logs/

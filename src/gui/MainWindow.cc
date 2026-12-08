@@ -29,6 +29,7 @@
 #include <sys/stat.h>
 
 #include <QApplication>
+#include <cstdio>
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QDialog>
@@ -290,6 +291,16 @@ MainWindow::MainWindow(const QStringList& filenames) : rubberBandManager(this)
   // Workers, timers etc.
   // Set up early as some reactions to GUI state changes may trigger
   setupCoreSubsystems();
+
+  // Throwaway test hook: render repeatedly to exercise the render-complete sound.
+  if (qEnvironmentVariableIsSet("OPENSCAD_SOUND_TEST")) {
+    soundTestRemaining = qEnvironmentVariableIntValue("OPENSCAD_SOUND_TEST");
+    QSettingsCached settings;
+    settings.setValue("advanced/enableSoundNotification",
+                      !qEnvironmentVariableIsSet("OPENSCAD_SOUND_TEST_NOSOUND"));
+    settings.setValue("advanced/timeThresholdOnRenderCompleteSound", 0);
+    QTimer::singleShot(3000, this, [this]() { designActionRender->trigger(); });
+  }
 
   // Docks
   setupConsole();
@@ -2098,6 +2109,20 @@ void MainWindow::actionRenderDone(const std::shared_ptr<const Geometry>& root_ge
 
   if (rootGeomEditor) rootGeomEditor->contentsRendered = true;
   compileEnded();
+
+  if (soundTestRemaining > 0) {
+    --soundTestRemaining;
+    if (FILE *f = fopen(qgetenv("OPENSCAD_SOUND_TEST_LOG").constData(), "a")) {
+      fprintf(f, "SOUND_TEST render done, %d left\n", soundTestRemaining);
+      fclose(f);
+    }
+    if (soundTestRemaining == 0) {
+      QTimer::singleShot(2000, qApp, []() { QCoreApplication::exit(0); });
+    } else {
+      const int delay = 50 + (soundTestRemaining * 37) % 400;
+      QTimer::singleShot(delay, this, [this]() { designActionRender->trigger(); });
+    }
+  }
 }
 
 void MainWindow::handleMeasurementClicked(QAction *clickedAction)
