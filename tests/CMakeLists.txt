@@ -623,6 +623,10 @@ list(APPEND RENDER_DIFFERENT_EXPECTATIONS
 
   # Manifold can represent the very thin slice
   ${TEST_SCAD_DIR}/3D/issues/issue1165.scad
+
+  # The hull of these points has zero volume: Manifold gives an empty result,
+  # CGAL a degenerate sliver.
+  ${TEST_SCAD_DIR}/3D/issues/issue1089.scad
 )
 if(EXAMPLES_DIR)
   list(APPEND RENDER_DIFFERENT_EXPECTATIONS
@@ -638,6 +642,10 @@ list(APPEND PREVIEW_DIFFERENT_EXPECTATIONS
 
   # render() in manifold mode preserves colors
   ${TEST_SCAD_DIR}/3D/features/render-preserve-colors.scad
+
+  # The hull of these points has zero volume: Manifold gives an empty result,
+  # CGAL a degenerate sliver.
+  ${TEST_SCAD_DIR}/3D/issues/issue1089.scad
 
   # TODO(kintel): Run bugs files
   # ${TEST_SCAD_DIR}/bugs/issue1000.scad

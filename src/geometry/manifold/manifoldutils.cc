@@ -86,7 +86,9 @@ std::shared_ptr<ManifoldGeometry> createManifoldFromTriangularPolySet(const Poly
 
   if (mani.Status() != Error::NoError) {
     PRINTD("Manifold creation initially failed");
-    bool merged = mesh.Merge();
+    auto merged_mesh = mesh.Merge();
+    const bool merged = merged_mesh.mergeFromVert.size() > mesh.mergeFromVert.size();
+    mesh = std::move(merged_mesh);
     mani = manifold::Manifold(mesh);
     if (mani.Status() == Error::NoError && merged) {
       PRINTD("..succeeded after merge");
@@ -110,6 +112,10 @@ std::shared_ptr<ManifoldGeometry> createManifoldFromTriangularPolySet(const Poly
     // Reversing every triangle keeps the mesh manifold.
     assert(mani.Status() == Error::NoError);
   }
+
+  // Manifold 4 keeps degenerate triangles from the input mesh, while 3.x removed them.
+  // Remove them here, as some exporters (e.g. 3MF) reject them.
+  if (mani.Status() == Error::NoError) mani = mani.RemoveDegenerates();
 
   return std::make_shared<ManifoldGeometry>(mani, originalIDs, originalIDToColor);
 }
