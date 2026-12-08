@@ -2113,11 +2113,14 @@ void MainWindow::actionRenderDone(const std::shared_ptr<const Geometry>& root_ge
   if (soundTestRemaining > 0) {
     --soundTestRemaining;
     if (FILE *f = fopen(qgetenv("OPENSCAD_SOUND_TEST_LOG").constData(), "a")) {
-      fprintf(f, "SOUND_TEST render done, %d left\n", soundTestRemaining);
+      fprintf(f, "SOUND_TEST render done, %d left, sound status=%d playing=%d loaded=%d\n",
+              soundTestRemaining, int(renderCompleteSoundEffect->status()),
+              int(renderCompleteSoundEffect->isPlaying()), int(renderCompleteSoundEffect->isLoaded()));
       fclose(f);
     }
     if (soundTestRemaining == 0) {
-      QTimer::singleShot(2000, qApp, []() { QCoreApplication::exit(0); });
+      const int exitDelay = qEnvironmentVariableIsSet("OPENSCAD_SOUND_TEST_QUICKEXIT") ? 0 : 2000;
+      QTimer::singleShot(exitDelay, qApp, []() { QCoreApplication::exit(0); });
     } else {
       const int delay = 50 + (soundTestRemaining * 37) % 400;
       QTimer::singleShot(delay, this, [this]() { designActionRender->trigger(); });

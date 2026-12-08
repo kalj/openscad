@@ -65,7 +65,7 @@ jobs:
               -ex "set pagination off" -ex run -ex "thread apply all bt" \
               --args ./openscad.exe sound-test.scad > logs/sound-$i.log 2>&1 && rc=0 || rc=$?
             done_count=$(grep -c "SOUND_TEST render done" logs/sound-$i.progress || true)
-            signal=$(grep -m1 -E "received signal|exited with code|exited normally" logs/sound-$i.log || true)
+            signal=$(grep -m1 -E "received signal|exited normally|\[Inferior 1 .*exited" logs/sound-$i.log || true)
             echo "run $i: rc=$rc renders=$done_count $signal" | tee -a logs/summary.txt
           done
       - name: Control runs without sound (under gdb)
@@ -77,12 +77,32 @@ jobs:
               -ex "set pagination off" -ex run -ex "thread apply all bt" \
               --args ./openscad.exe sound-test.scad > logs/nosound-$i.log 2>&1 && rc=0 || rc=$?
             done_count=$(grep -c "SOUND_TEST render done" logs/nosound-$i.progress || true)
-            signal=$(grep -m1 -E "received signal|exited with code|exited normally" logs/nosound-$i.log || true)
+            signal=$(grep -m1 -E "received signal|exited normally|\[Inferior 1 .*exited" logs/nosound-$i.log || true)
             echo "nosound run $i: rc=$rc renders=$done_count $signal" | tee -a logs/summary.txt
+          done
+      - name: Quick-exit runs with sound (quit while the sound plays)
+        run: |
+          cd build
+          for i in $(seq 1 20); do
+            OPENSCAD_SOUND_TEST_QUICKEXIT=1 OPENSCAD_SOUND_TEST_LOG=logs/quick-$i.progress OPENSCAD_SOUND_TEST=3 timeout 120 gdb -q -batch \
+              -ex "set pagination off" -ex run -ex "thread apply all bt" \
+              --args ./openscad.exe sound-test.scad > logs/quick-$i.log 2>&1 && rc=0 || rc=$?
+            done_count=$(grep -c "SOUND_TEST render done" logs/quick-$i.progress || true)
+            signal=$(grep -m1 -E "received signal|exited normally|\[Inferior 1 .*exited" logs/quick-$i.log || true)
+            echo "quick run $i: rc=$rc renders=$done_count $signal" | tee -a logs/summary.txt
           done
       - name: Summary
         if: ${{ always() }}
-        run: cat build/logs/summary.txt || true
+        run: |
+          cat build/logs/summary.txt || true
+          echo "=== sound status lines (first launch)"
+          head -5 build/logs/sound-1.progress || true
+          echo "=== distinct sound status values"
+          cat build/logs/*.progress | sed 's/.*left, //' | sort | uniq -c || true
+          echo "=== process exit lines"
+          grep -h -E "received signal|\[Inferior 1" build/logs/*.log | sort | uniq -c || true
+          echo "=== app/Qt warnings (distinct)"
+          cat build/logs/*.log | grep -v -E "^\[(New Thread|Thread .* exited)" | sort | uniq -c | sort -rn | head -40 || true
       - name: Upload logs
         uses: actions/upload-artifact@v7
         if: ${{ always() }}
