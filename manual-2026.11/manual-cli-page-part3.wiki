@@ -1,0 +1,1 @@
+By default, command line <code>.png</code> output uses preview mode (F5) with OpenCSG. To show the fully rendered geometry instead (F6), add <code>--render</code>. The 3D backend chosen with <code>--backend</code> is used for the render.

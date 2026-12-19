@@ -1,0 +1,164 @@
+=== Command line usage ===
+OpenSCAD can not only be used as a GUI, but also handles command line arguments.
+
+OpenSCAD 2026.11 has these options:
+
+<pre>
+Usage: openscad [options] file.scad
+Allowed options:
+  --export-format arg               overrides format of exported scad file when
+                                    using option '-o', arg can be any of its
+                                    supported file extensions.  For ASCII stl
+                                    export, specify 'asciistl', and for binary
+                                    stl export, specify 'binstl'.  ASCII export
+                                    is the current stl default, but binary stl
+                                    is planned as the future default so
+                                    asciistl should be explicitly specified in
+                                    scripts when needed.
+
+  -o [ --o ] arg                    output specified file instead of running
+                                    the GUI. The file extension specifies the
+                                    type: stl, off, obj, wrl, 3mf, csg, dxf,
+                                    svg, pdf, png, echo, ast, term, nef3,
+                                    nefdbg, param, pov. May be used multiple
+                                    times for different exports. Use '-' for
+                                    stdout.
+
+  -O [ --O ] arg                    pass settings value to the file export
+                                    using the format section/key=value, e.g
+                                    export-pdf/paper-size=a3. Use --help-export
+                                    to list all available settings.
+  -D [ --D ] arg                    var=val -pre-define variables
+  -p [ --p ] arg                    customizer parameter file
+  -P [ --P ] arg                    customizer parameter set
+  -h [ --help ]                     print this help message and exit
+  --help-export                     print list of export parameters and values
+                                    that can be set via -O
+  -v [ --version ]                  print the version
+  --info                            print information about the build process
+
+  --camera arg                      camera parameters when exporting png:
+                                    =translate_x,y,z,rot_x,y,z,dist or
+                                    =eye_x,y,z,center_x,y,z
+  --autocenter                      adjust camera to look at object's center
+  --viewall                         adjust camera to fit object
+  --backend arg                     3D rendering backend to use: 'CGAL'
+                                    (old/slow) or 'Manifold' (new/fast)
+                                    [default]
+  --imgsize arg                     =width,height of exported png
+  --render arg                      for full geometry evaluation when exporting
+                                    png
+  --preview arg                     [=throwntogether] -for ThrownTogether
+                                    preview png
+  --animate arg                     export N animated frames
+  --animate-sharding arg            Parameter <shard>/<num_shards> - Divide
+                                    work into <num_shards> and only output
+                                    frames for <shard>. E.g. 2/5 only outputs
+                                    the second 1/5 of frames. Use to
+                                    parallelize work on multiple cores or
+                                    machines.
+  --view arg                        =view options: axes | crosshairs | edges |
+                                    scales
+  --projection arg                  =(o)rtho or (p)erspective when exporting
+                                    png
+  --csglimit arg                    =n -stop rendering at n CSG elements when
+                                    exporting png
+  --summary arg                     enable additional render summary and
+                                    statistics: all | cache | time | camera |
+                                    geometry | bounding-box | area
+  --summary-file arg                output summary information in JSON format
+                                    to the given file, using '-' outputs to
+                                    stdout
+  --colorscheme arg                 =colorscheme: *Cornfield
+
+  -d [ --d ] arg                    deps_file -generate a dependency file for
+                                    make
+  -m [ --m ] arg                    make_cmd -runs make_cmd file if file is
+                                    missing
+  -q [ --quiet ]                    quiet mode (don't print anything *except*
+                                    errors)
+  --reset-window-settings           Reset GUI settings for window placement and
+                                    fonts.
+  --hardwarnings                    Stop on the first warning
+  --import-unlimit arg              =Remove specific import limitations, never
+                                    use with untrusted files: svg-use
+  --trace-depth arg                 =n, maximum number of trace messages
+  --trace-usermodule-parameters arg =true/false, configure the output of user
+                                    module parameters in a trace
+  --check-parameters arg            =true/false, configure the parameter check
+                                    for user modules and functions
+  --check-parameter-ranges arg      =true/false, configure the parameter range
+                                    check for builtin modules
+  --debug arg                       special debug info - specify 'all' or a set
+                                    of source file names
+
+</pre>
+
+Development snapshots are built with experimental features, so their help also lists the features <code>--enable</code> accepts. Builds with the Python interpreter list a few more options.
+
+The settings that can be given with <code>-O</code> are printed by <code>openscad --help-export</code>:
+
+<pre>
+OpenSCAD version 2026.11
+
+List of settings that can be given using the -O option using the
+format '<section>/<key>=value', e.g.:
+openscad -O export-pdf/paper-size=a6 -O export-pdf/show-grid=false
+
+Section 'export-pdf':
+  - paper-size (enum): [a6,a5,<a4>,a3,letter,legal,tabloid]
+  - orientation (enum): [<portrait>,landscape,auto]
+  - show-filename (bool): true/<false>
+  - show-scale (bool): <true>/false
+  - show-scale-message (bool): <true>/false
+  - show-grid (bool): true/<false>
+  - grid-size (double): 1.000000 : <10.000000> : 100.000000
+  - add-meta-data (bool): <true>/false
+  - meta-data-title (string): ""
+  - meta-data-author (string): ""
+  - meta-data-subject (string): ""
+  - meta-data-keywords (string): ""
+  - fill (bool): true/<false>
+  - fill-color (string): "black"
+  - stroke (bool): <true>/false
+  - stroke-color (string): "black"
+  - stroke-width (double): 0.000000 : <0.350000> : 999.000000
+Section 'export-3mf':
+  - color-mode (enum): [<model>,none,selected-only]
+  - unit (enum): [micron,<millimeter>,centimeter,meter,inch,foot]
+  - color (string): "#f9d72c"
+  - material-type (enum): [color,<basematerial>]
+  - decimal-precision (int): 1 : <6> : 16
+  - add-meta-data (bool): <true>/false
+  - meta-data-title (string): ""
+  - meta-data-designer (string): ""
+  - meta-data-description (string): ""
+  - meta-data-copyright (string): ""
+  - meta-data-license-terms (string): ""
+  - meta-data-rating (string): ""
+Section 'export-svg':
+  - fill (bool): true/<false>
+  - fill-color (string): "white"
+  - stroke (bool): <true>/false
+  - stroke-color (string): "black"
+  - stroke-width (double): 0.000000 : <0.350000> : 999.000000
+</pre>
+
+==== Options added since 2021.01 ====
+
+{{requires|2026.11}}
+
+;<code>--backend=Manifold</code> or <code>--backend=CGAL</code>
+:Chooses the 3D geometry engine. Manifold is the default and is much faster; CGAL is the engine older releases used.
+;<code>-O section/key=value</code> and <code>--help-export</code>
+:Set export options from the command line, for example the PDF paper size or the 3MF colour mode: <code>openscad -O export-pdf/paper-size=a3 -o out.pdf model.scad</code>. Give <code>-O</code> once per setting. <code>--help-export</code> lists every section, key, type and default value (the default is shown in angle brackets).
+;<code>--render</code>
+:Makes PNG output show the fully evaluated geometry instead of the preview. <code>--render=force</code> also converts the result to the 3D backend's own geometry type (a Manifold or a CGAL Nef polyhedron) before exporting, in any format; this is mainly used for testing. <code>--render=cgal</code> is an old spelling of <code>--render=force</code>.
+;<code>--summary all|cache|time|camera|geometry|bounding-box|area</code> and <code>--summary-file file.json</code>
+:Print extra statistics after a render, such as the bounding box or the render time. <code>--summary-file</code> writes them as JSON; use <code>-</code> for standard output. Example: <code>openscad --summary all --summary-file - -o model.stl model.scad</code>.
+;<code>--animate-sharding shard/num_shards</code>
+:Used with <code>--animate N</code>. Splits the frames into <code>num_shards</code> parts and only outputs part <code>shard</code>, so the work can be spread over several processes or machines. For example <code>--animate 100 --animate-sharding 2/4</code> outputs frames 25 to 49. The spelling <code>--animate_sharding</code>, used by some development snapshots, still works but is deprecated.
+;<code>--import-unlimit svg-use</code>
+:Removes the limit on how many shapes SVG <code>&lt;use&gt;</code> elements may clone when importing SVG files. The limit protects against SVG files that expand into huge numbers of shapes, so only use this with files you trust.
+;<code>--reset-window-settings</code>
+:Resets the GUI's saved window layout and fonts, for example when the window opens off-screen.

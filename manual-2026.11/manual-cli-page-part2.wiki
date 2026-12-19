@@ -1,0 +1,15 @@
+=== Export options ===
+
+When called with the <code>-o</code> option, OpenSCAD does not start the GUI. It runs the given file and exports to the <i>output_file</i>, in the format given by its extension (for example <code>.stl</code>, <code>.3mf</code>, <code>.off</code>, <code>.dxf</code>, <code>.svg</code>, <code>.pdf</code>, <code>.png</code> or <code>.csg</code>). <code>--export-format</code> overrides the extension.
+
+<code>-o</code> can be given several times to export the same model to several files in one run, for example <code>openscad -o model.stl -o model.png -o model.echo model.scad</code>.
+
+Use <code>-o -</code> to write to standard output. There is no file extension then, so also give <code>--export-format</code>, for example <code>openscad -o - --export-format off model.scad</code>. Use <code>-</code> as the input file name to read the model from standard input.
+
+Older versions also accepted <code>-s</code> and <code>-x</code> (deprecated aliases for STL and DXF output). 2026.11 no longer has them; use <code>-o</code>.
+
+If the option <code>-d</code> is given in addition to an export command, all files accessed while building the mesh are written in the argument of <code>-d</code> in the syntax of a Makefile.
+
+For at least 2015.03-2+, specifying the extension <code>.echo</code> causes openscad to produce a text file containing error messages and the output of all <code>echo()</code> calls in <code>filename</code> as they would appear in the console window visible in the GUI. Add another <code>-o</code> to get the model in the same run.
+
+Note:  When exporting to STL, the GUI defaults to binary STL (smaller, faster) and the CLI defaults to ASCII STL (larger, slower).  Post-processing pipelines may prefer ASCII STL; they should explicitly say `--export-format asciistl` in preparation for the default eventually changing to binary STL.
