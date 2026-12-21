@@ -1,0 +1,288 @@
+FAIL	examples/Old/example011.scad	2021.01 gave 3d geometry, master none; ['WARNING: unexpected argument "triangles"', 'WARNING: Unable to convert faces = undef to a vector of vector of point indices']
+FAIL	examples/Old/example023.scad	2021.01 gave 3d geometry, master none; ["WARNING: Can't open library 'MCAD/fonts.scad'.", "WARNING: Ignoring unknown function '8bit_polyfont'"]
+FAIL	testdata/scad/2D/features/text-search-test.scad	2021.01 gave 2d geometry, master none; ["WARNING: Can't open library 'MCAD/fonts.scad'.", "WARNING: Ignoring unknown function '8bit_polyfont'"]
+FAIL	testdata/scad/3D/deprecated/rotate_extrude_dxf-tests.scad	2021.01 gave 3d geometry, master none; ['WARNING: unexpected argument "file"', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/3D/features/child-child-test.scad	2021.01 gave 3d geometry, master none; ["WARNING: Ignoring unknown module 'child'", "WARNING: Ignoring unknown module 'child'"]
+FAIL	testdata/scad/3D/features/child-tests.scad	2021.01 gave 3d geometry, master none; ["WARNING: Ignoring unknown module 'child'", "WARNING: Ignoring unknown module 'child'"]
+FAIL	testdata/scad/3D/features/polyhedron-tests.scad	2021.01 gave 3d geometry, master none; ['WARNING: unexpected argument "triangles"', 'WARNING: Unable to convert faces = undef to a vector of vector of point indices']
+FAIL	testdata/scad/amf/cube-with-hole.scad	2021.01 gave 3d geometry, master none; ['ERROR: Unsupported file format while trying to import file \'"..cube-with-hole.amf"\', import() at line 2', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/amf/multi-volume-binary.scad	2021.01 gave 3d geometry, master none; ['ERROR: Unsupported file format while trying to import file \'"..multi-volume-binary.amf"\', import() at line 2', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/amf/sphere20face.scad	2021.01 gave 3d geometry, master none; ['ERROR: Unsupported file format while trying to import file \'"..sphere20face.amf"\', import() at line 2', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/amf/split_pyramid.scad	2021.01 gave 3d geometry, master none; ['ERROR: Unsupported file format while trying to import file \'"..split_pyramid.amf"\', import() at line 2', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/amf/tetra_multicolor.scad	2021.01 gave 3d geometry, master none; ['ERROR: Unsupported file format while trying to import file \'"..tetra_multicolor.amf"\', import() at line 2', 'ERROR: Current top level object is empty.']
+FAIL	testdata/scad/misc/null-polygons.scad	2021.01 gave 3d geometry, master none; ["WARNING: Ignoring unknown module 'import_dxf'", 'WARNING: argument "height" overrides positional argument']
+GEOM	examples/Advanced/children_indexed.scad	bbox [-116.733, -21.729, -6.5, 71.667, 66.618, 8.333] -> [-117.151, -21.729, -6.5, 71.667, 66.618, 8.333]
+GEOM	examples/Basics/linear_extrude.scad	vol 12654 -> 12337.1
+GEOM	examples/Basics/logo_and_text.scad	bbox [50.008, -59.98, 49.719, 534.363, 59.98, 169.994] -> [50.008, -59.98, 49.719, 540.483, 59.98, 169.994]
+GEOM	examples/Basics/rotate_extrude.scad	vol 7881.56 -> 7903.17
+GEOM	examples/Functions/polygon_areas.scad	bbox [-52.206, -27.644, 54.0, 20.108] -> [-52.423, -27.644, 54.0, 20.108]
+GEOM	examples/Functions/recursion.scad	bbox [-23.994, -9.697, 24.337, 0.136] -> [-24.587, -9.697, 24.749, 0.136]
+GEOM	testdata/scad/2D/features/minkowski2-tests.scad	area 2801.92 -> 1.60002e+13; bbox [-26.802, -15.0, 46.455, 61.246] -> [-2000000.0, -1999970.0, 2000030.0, 2000040.0]
+GEOM	testdata/scad/2D/features/offset-tests.scad	area 27412.3 -> 27712.7
+GEOM	testdata/scad/2D/features/text-font-alignment-tests.scad	bbox [10.0, -125.032, 451.1, 14.714] -> [10.0, -125.167, 451.1, 15.169]
+GEOM	testdata/scad/2D/features/text-font-direction-tests.scad	bbox [0.766, -180.0, 230.902, 60.543] -> [0.512, -180.0, 233.797, 65.349]
+GEOM	testdata/scad/2D/features/text-font-simple-tests.scad	bbox [1.248, -38.219, 138.299, 0.542] -> [1.248, -38.219, 140.758, 0.542]
+GEOM	testdata/scad/2D/features/text-font-spacing-tests.scad	bbox [1.18, -70.127, 175.945, 25.271] -> [1.18, -70.127, 179.781, 25.271]
+GEOM	testdata/scad/2D/features/text-font-symbol.scad	bbox [-281.277, -170.443, 253.646, -9.458] -> [-283.76, -170.443, 254.515, -9.458]
+GEOM	testdata/scad/2D/features/text-font-tests.scad	bbox [-51.626, -45.769, 146.223, 159.748] -> [-51.626, -45.769, 148.296, 162.512]
+GEOM	testdata/scad/2D/issues/issue3262.scad	bbox [62.38, -1910.96, 9945.42, 7054.24] -> [62.38, -1910.96, 10148.0, 7054.24]
+GEOM	testdata/scad/2D/issues/issue899.scad	bbox [-8.992, 2.944, 9.426, 47.511] -> [-9.21, 3.473, 9.208, 48.652]
+GEOM	testdata/scad/3D/features/assign-tests.scad	vol 253.125 -> 225; bbox [0.5, -5.0, 0.0, 17.5, 5.0, 5.0] -> [0.5, 0.0, 0.0, 17.5, 5.0, 5.0]
+GEOM	testdata/scad/3D/features/child-background.scad	vol 2112.48 -> 4112.86; bbox [-10.0, -9.945, -7.993, 10.0, 9.945, 7.993] -> [-10.0, -9.945, -9.945, 10.0, 9.945, 9.945]
+GEOM	testdata/scad/3D/features/for-tests.scad	vol 952.619 -> 623.336
+GEOM	testdata/scad/3D/features/linear_extrude-parameter-tests.scad	vol 456292 -> 454627
+GEOM	testdata/scad/3D/features/linear_extrude-scale-zero-tests.scad	vol 56.1751 -> 81.617
+GEOM	testdata/scad/3D/features/linear_extrude-tests.scad	vol 9189.3 -> 9067.04
+GEOM	testdata/scad/3D/features/polyhedron-nonplanar-tests.scad	vol 2.9431 -> 3.87644
+GEOM	testdata/scad/3D/features/surface-png-image3-tests.scad	bbox [0.0, 0.0, -20.122, 199.0, 199.0, 0.078] -> [0.0, 0.0, -20.2, 199.0, 199.0, 0.0]
+GEOM	testdata/scad/3D/features/tessellation-text-test.scad	bbox [-20.961, -24.022, 0.0, 73.015, 75.142, 10.0] -> [-21.549, -24.582, 0.0, 72.427, 74.582, 10.0]
+GEOM	testdata/scad/3D/issues/issue1165.scad	bbox [-5.0, 5.0, -5.0, 0.5, 15.0, 5.0] -> [-5.0, 5.0, -5.0, 5.0, 15.0, 5.0]
+GEOM	testdata/scad/3D/issues/issue2259.scad	vol 3666.67 -> 3365.15
+GEOM	testdata/scad/bugs/issue1529.scad	vol 2118.8 -> 4112.86; bbox [-10.0, -8.051, -9.945, 10.0, 8.051, 9.945] -> [-10.0, -9.945, -9.945, 10.0, 9.945, 9.945]
+GEOM	testdata/scad/bugs/issue591.scad	vol 2.25 -> 4.5; bbox [-1.5, 1.5, 0.0, 1.5, 2.5, 1.5] -> [-1.5, -0.5, 0.0, 1.5, 2.5, 1.5]
+GEOM	testdata/scad/misc/errors-warnings-included.scad	area 10.9456 -> 2510.3; bbox [-1.802, -1.95, 2.0, 1.95] -> [-1.802, -50.0, 130.0, 1.95]
+GEOM	testdata/scad/misc/errors-warnings.scad	area 10.9456 -> 2510.3; bbox [-1.802, -1.95, 2.0, 1.95] -> [-1.802, -50.0, 130.0, 1.95]
+GEOM	testdata/scad/misc/localfiles-test.scad	vol 4.45572e+07 -> 1.31129e+07; bbox [-240.0, -299.452, -100.0, 450.0, 558.85, 150.0] -> [-100.0, -299.452, -99.452, 450.0, 200.0, 150.0]
+GEOM	testdata/scad/misc/localfiles_dir/localfiles-compatibility-test.scad	vol 4.45572e+07 -> 2.40228; bbox [-240.0, -299.452, -100.0, 450.0, 558.85, 150.0] -> [-0.809, -200.951, -0.866, 1.0, -199.049, 0.866]
+GEOM	testdata/scad/pdf/simple-pdf.scad	bbox [3.962, -226.085, 189.363, -0.647] -> [3.962, -226.085, 193.721, -0.647]
+GEOM	testdata/scad/svg/svg-spec/spec-paths-arcs01.scad	bbox [12.5, -43.75, 105.335, -10.915] -> [12.5, -43.75, 105.112, -11.026]
+GEOM	testdata/scad/svg/svg-spec/spec-paths-arcs02.scad	area 59.4402 -> 1443.97; bbox [42.229, -45.347, 112.771, -9.717] -> [2.5, -50.0, 112.771, -9.717]
+GEOM	testdata/scad/svg/svg-spec/spec-shapes-line01.scad	area 225.886 -> 212.137; bbox [9.646, -31.768, 111.768, -8.232] -> [9.823, -30.884, 110.884, -9.116]
+GEOM	testdata/scad/svg/svg-spec/spec-shapes-polyline01.scad	area 311 -> 310; bbox [4.5, -38.0, 115.5, -2.0] -> [5.0, -38.0, 115.0, -2.0]
+ECHO	examples/Advanced/GEB.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/animation.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/assert.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/children.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/children_indexed.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/module_recursion.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/offset.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Advanced/surface_image.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/CSG-modules.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/CSG.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/LetterBlock.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/linear_extrude.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/logo.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/logo_and_text.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/projection.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/rotate_extrude.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Basics/text_on_cube.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Functions/echo.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Functions/functions.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Functions/list_comprehensions.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Functions/polygon_areas.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Functions/recursion.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example001.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example002.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example003.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example004.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example005.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example006.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example007.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example008.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example009.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example010.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example011.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example012.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example013.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example014.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example015.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example016.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example017.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example018.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example019.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example020.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example021.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example022.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example023.scad	only 2021.01: [] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	examples/Old/example024.scad	only 2021.01: ['ECHO: version = [2021, 1, 0]'] | only master: ['ECHO: version = [2026, 12, 21]']
+ECHO	testdata/scad/2D/features/text-search-test.scad	only 2021.01: [] | only master: ['ECHO: []']
+ECHO	testdata/scad/functions/function-literal-tests.scad	only 2021.01: ['ECHO: specialvar1 = undef', 'ECHO: specialvar2 = undef'] | only master: ['ECHO: specialvar1 = 5', 'ECHO: specialvar2 = 1.4']
+ECHO	testdata/scad/misc/allexpressions.scad	only 2021.01: ['ECHO: x = 2, y = 5'] | only master: []
+ECHO	testdata/scad/misc/range-tests.scad	only 2021.01: ['ECHO: "[a02] ", 1', 'ECHO: "[a02] ", 2', 'ECHO: "[a02] ", 3'] | only master: []
+ECHO	testdata/scad/misc/scope-assignment-tests.scad	only 2021.01: ['ECHO: "i (10)", 10'] | only master: []
+ECHO	testdata/scad/misc/string-unicode.scad	only 2021.01: ['ECHO: "text_1bytes_len = ", "1234", " len = ", 4', 'ECHO: "text_2bytes_len = ", "ЛЛЛЛ", " len = ", 4', 'ECHO: "text_4bytes_len = ", "🂡🂱🃁🃑", " len = ", 4'] | only master: []
+ECHO	testdata/scad/misc/unicode-tests.scad	only 2021.01: [] | only master: ['ECHO: "A"']
+ECHO	testdata/scad/misc/variable-scope-tests.scad	only 2021.01: ['ECHO: 5'] | only master: []
+NEWWARN	examples/Functions/echo.scad	ERROR: Current top level object is empty.
+NEWWARN	examples/Old/example011.scad	ERROR: Current top level object is empty.; WARNING: Unable to convert faces = undef to a vector of vector of point indices; WARNING: unexpected argument "triangles"
+NEWWARN	examples/Old/example023.scad	DEPRECATED: Variable names starting with digits ("8bit_polyfont") will be removed in future releases.; ERROR: Current top level object is empty.; WARNING: Can't open library 'MCAD/fonts.scad'.
+NEWWARN	testdata/scad/2D/features/circle-tests.scad	WARNING: Ignoring radius argument "r" as diameter "d" is defined too.
+NEWWARN	testdata/scad/2D/features/minkowski2-tests.scad	WARNING: Ignoring unknown module 'child'
+NEWWARN	testdata/scad/2D/features/nullspace-2d.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/2D/features/polygon-tests.scad	WARNING: Unable to convert faces = undef to a vector of vector of point indices; WARNING: Unable to convert points = undef to a vector of coordinates; WARNING: Unable to convert points[0] = 0 to a vec3 of numbers
+NEWWARN	testdata/scad/2D/features/projection-tests.scad	WARNING: Ignoring 2D child object for 3D operation
+NEWWARN	testdata/scad/2D/features/resize-2d-tests.scad	WARNING: Unable to convert scale(undef) parameter to a number or a vec3 or vec2 of numbers
+NEWWARN	testdata/scad/2D/features/text-empty-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/2D/features/text-search-test.scad	DEPRECATED: Variable names starting with digits ("8bit_polyfont") will be removed in future releases.; ERROR: Current top level object is empty.; WARNING: Can't open library 'MCAD/fonts.scad'.
+NEWWARN	testdata/scad/3D/deprecated/import_stl-test.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'import_stl'
+NEWWARN	testdata/scad/3D/deprecated/rotate_extrude_dxf-tests.scad	ERROR: Current top level object is empty.; WARNING: unexpected argument "file"
+NEWWARN	testdata/scad/3D/features/assign-tests.scad	WARNING: Ignoring unknown module 'assign'
+NEWWARN	testdata/scad/3D/features/child-background.scad	WARNING: Ignoring unknown module 'child'
+NEWWARN	testdata/scad/3D/features/child-child-test.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'child'
+NEWWARN	testdata/scad/3D/features/child-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'child'; WARNING: unexpected argument "testvar"
+NEWWARN	testdata/scad/3D/features/cylinder-diameter-tests.scad	WARNING: Ignoring radius argument "r" as diameter "d" is defined too.; WARNING: Ignoring radius argument "r1" as diameter "d1" is defined too.; WARNING: Ignoring radius argument "r2" as diameter "d2" is defined too.
+NEWWARN	testdata/scad/3D/features/cylinder-tests.scad	WARNING: Cylinder arguments ambiguous: both "r" and "r1" specified; WARNING: Cylinder arguments ambiguous: both "r" and "r2" specified
+NEWWARN	testdata/scad/3D/features/for-tests.scad	WARNING: Unable to convert [...:true:...] to a step value; WARNING: begin is greater than the end, but step is positive
+NEWWARN	testdata/scad/3D/features/ifelse-tests.scad	WARNING: Ignoring unknown variable "ILLEGAL"
+NEWWARN	testdata/scad/3D/features/import-empty-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/features/linear_extrude-parameter-tests.scad	WARNING: height when specified should be a number; WARNING: linear_extrude(..., scale="") could not be converted; WARNING: linear_extrude(..., scale=-inf) could not be converted
+NEWWARN	testdata/scad/3D/features/linear_extrude-tests.scad	WARNING: Ignoring unknown variable "var_undef"; WARNING: linear_extrude(..., scale=[4, 5, 6]) could not be converted
+NEWWARN	testdata/scad/3D/features/nullspace-difference.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/features/nullspace-intersection.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/features/polyhedron-tests.scad	ERROR: Current top level object is empty.; WARNING: Unable to convert faces = undef to a vector of vector of point indices; WARNING: Unable to convert points = undef to a vector of coordinates
+NEWWARN	testdata/scad/3D/features/primitive-inf-tests.scad	WARNING: Unable to convert faces = undef to a vector of vector of point indices; WARNING: Unable to convert points[0] = [0, 0, 0] to a vec2 of numbers; WARNING: Unable to convert points[0] = [inf, 0, 0] to a vec3 of numbers
+NEWWARN	testdata/scad/3D/features/resize-tests.scad	WARNING: argument "auto" overrides positional argument
+NEWWARN	testdata/scad/3D/features/rotate_extrude-tests.scad	DEPRECATED: In future releases, rotational extrusion without "angle" will start at zero, the +X axis.  Set start=180 to explicitly start on the -X axis.
+NEWWARN	testdata/scad/3D/features/sphere-tests.scad	WARNING: Ignoring radius argument "r" as diameter "d" is defined too.
+NEWWARN	testdata/scad/3D/issues/issue1005.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/issues/issue1137.scad	ERROR: [manifold] Input mesh is not closed!; ERROR: [manifold] Surface_mesh -> Manifold conversion failed: NotManifold; WARNING: CGAL error in CGAL_Nef_polyhedron3(): CGAL ERROR: assertion violation!
+NEWWARN	testdata/scad/3D/issues/issue1246.scad	ERROR: Current top level object is empty.; WARNING: PolySet -> Manifold conversion failed: NotManifold; WARNING: Unable to convert points[2] = [nan, nan, nan] to a vec3 of numbers
+NEWWARN	testdata/scad/3D/issues/issue1671.scad	ERROR: Current top level object is empty.; WARNING: [manifold] Minkowski failed with error, falling back to Nef operation: Union of Minkowski parts failed
+NEWWARN	testdata/scad/3D/issues/issue1833.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/issues/issue517.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/3D/issues/issue666.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/amf/amf_broken.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..amf_broken.amf"', import() at line 1
+NEWWARN	testdata/scad/amf/cube-with-hole.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..cube-with-hole.amf"', import() at line 2
+NEWWARN	testdata/scad/amf/multi-volume-binary.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..multi-volume-binary.amf"', import() at line 2
+NEWWARN	testdata/scad/amf/sphere20face.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..sphere20face.amf"', import() at line 2
+NEWWARN	testdata/scad/amf/split_pyramid.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..split_pyramid.amf"', import() at line 2
+NEWWARN	testdata/scad/amf/tetra_multicolor.scad	ERROR: Current top level object is empty.; ERROR: Unsupported file format while trying to import file '"..tetra_multicolor.amf"', import() at line 2
+NEWWARN	testdata/scad/bugs/issue802.scad	ERROR: [manifold] Input mesh is not closed!; ERROR: [manifold] Surface_mesh -> Manifold conversion failed: NotManifold; WARNING: PolySet -> Manifold conversion failed: NotManifold
+NEWWARN	testdata/scad/bugs2D/issue2220.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/customizer/allexpressionscomment.scad	ERROR: Can't parse file 'allexpressionscomment.scad'!; ERROR: Parser error: syntax error
+NEWWARN	testdata/scad/customizer/allfunctionscomment.scad	ERROR: Current top level object is empty.; WARNING: abs() number of parameters does not match: expected 1, found 0; WARNING: acos() number of parameters does not match: expected 1, found 0
+NEWWARN	testdata/scad/customizer/allmodulescomment.scad	WARNING: Ignoring unknown module 'assign'; WARNING: Ignoring unknown module 'child'; WARNING: Ignoring unknown module 'dxf_linear_extrude'
+NEWWARN	testdata/scad/customizer/description.scad	ERROR: Current top level object is empty.; WARNING: "x13" was assigned on line 42 but was overwritten; WARNING: "x5" was assigned on line 17 but was overwritten
+NEWWARN	testdata/scad/customizer/group.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/customizer/parameter.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/customizer/setofparameter.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/dxf/nothing-decimal-comma-separated.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/assert-expression-fail1-test.scad	ERROR: Current top level object is empty.; TRACE: assignment to "v"
+NEWWARN	testdata/scad/functions/assert-expression-fail2-test.scad	ERROR: Current top level object is empty.; TRACE: assignment to "v"
+NEWWARN	testdata/scad/functions/assert-expression-fail3-test.scad	ERROR: Current top level object is empty.; TRACE: assignment to "v"
+NEWWARN	testdata/scad/functions/assert-expression-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/cross-tests.scad	ERROR: Current top level object is empty.; WARNING: cross() number of parameters does not match: expected 2, found 1; WARNING: cross() number of parameters does not match: expected 2, found 3
+NEWWARN	testdata/scad/functions/echo-expression-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/exponent-operator-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/expression-precedence-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/function-literal-compare.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/function-literal-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/inf-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/len-tests.scad	ERROR: Current top level object is empty.; WARNING: len() parameter could not be converted: argument 0: expected string, found undefined (undef)
+NEWWARN	testdata/scad/functions/let-test-single.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/let-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring duplicate variable assignment "$a" = 4; WARNING: Ignoring duplicate variable assignment "b" = 5
+NEWWARN	testdata/scad/functions/list-comprehensions.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/functions/min-max-tests.scad	ERROR: Current top level object is empty.; WARNING: max() number of parameters does not match: expected at least 1 vector element, found 0; WARNING: max() number of parameters does not match: expected at least 1, found 0
+NEWWARN	testdata/scad/functions/norm-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown variable "a"; WARNING: norm() number of parameters does not match: expected 1, found 0
+NEWWARN	testdata/scad/functions/rands.scad	WARNING: Ignoring unknown variable "v"; WARNING: rands() number of parameters does not match: expected 3 or 4, found 0; WARNING: rands() number of parameters does not match: expected 3 or 4, found 1
+NEWWARN	testdata/scad/functions/trig-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue1472.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue1516.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue1528.scad	ERROR: Current top level object is empty.; WARNING: lookup() parameter could not be converted: argument 1: expected vector, found undefined (undef)
+NEWWARN	testdata/scad/issues/issue1851-each-fail-on-scalar.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue1890-comment.scad	ERROR: Can't parse file 'issue1890-comment.scad'!
+NEWWARN	testdata/scad/issues/issue1890-include.scad	ERROR: Can't parse file 'issue1890-include.scad'!; WARNING: new lines in 'include<>'-statement is not defined - behavior may change in the future
+NEWWARN	testdata/scad/issues/issue1890-string.scad	ERROR: Can't parse file 'issue1890-string.scad'!
+NEWWARN	testdata/scad/issues/issue1890-use.scad	ERROR: Can't parse file 'issue1890-use.scad'!; WARNING: new lines 'use<>'-statement is not defined - behavior may change in the future
+NEWWARN	testdata/scad/issues/issue1923-module.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue1923.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue3118-recur-limit.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/issues/issue3541.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/allexpressions.scad	ERROR: Can't parse file 'allexpressions.scad'!; ERROR: Parser error: syntax error
+NEWWARN	testdata/scad/misc/allfunctions.scad	ERROR: Current top level object is empty.; WARNING: abs() number of parameters does not match: expected 1, found 0; WARNING: acos() number of parameters does not match: expected 1, found 0
+NEWWARN	testdata/scad/misc/allmodules.scad	WARNING: Ignoring unknown module 'assign'; WARNING: Ignoring unknown module 'child'; WARNING: Ignoring unknown module 'dxf_linear_extrude'
+NEWWARN	testdata/scad/misc/assert-fail1-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/assert-fail2-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/assert-fail3-test.scad	ERROR: Current top level object is empty.; TRACE: call of 'm(angle = 270)'
+NEWWARN	testdata/scad/misc/assert-fail4-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/assert-fail5-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/builtin-invalid-range-test.scad	WARNING: Unable to convert points[4] = [0, 0, "test"] to a vec3 of numbers; WARNING: Unable to convert points[4] = [0, 0, -inf] to a vec3 of numbers; WARNING: Unable to convert points[4] = [0, 0, inf] to a vec3 of numbers
+NEWWARN	testdata/scad/misc/builtin-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/builtins-calling-vec3vec2.scad	WARNING: Unable to convert scale("[1,2]") parameter to a number or a vec3 or vec2 of numbers; WARNING: Unable to convert scale([1, 2, 3, 4]) parameter to a number or a vec3 or vec2 of numbers; WARNING: Unable to convert scale([1]) parameter to a number or a vec3 or vec2 of numbers
+NEWWARN	testdata/scad/misc/children-tests.scad	WARNING: Children index (-1) out of bounds (5 children)
+NEWWARN	testdata/scad/misc/children-warnings-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'child'
+NEWWARN	testdata/scad/misc/chr-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/concat-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/dim-all.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/echo-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/empty-shape-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring 2D child object for 3D operation; WARNING: Ignoring unknown module 'assign'
+NEWWARN	testdata/scad/misc/empty-stl.scad	ERROR: Current top level object is empty.; ERROR: STL format not recognized in 'empty.stl'.; ERROR: STL format not recognized in 'empty2.stl'.
+NEWWARN	testdata/scad/misc/empty-union.scad	ERROR: Current top level object is empty.; WARNING: Unable to convert points = undef to a vector of coordinates
+NEWWARN	testdata/scad/misc/errors-warnings-included.scad	ERROR: OFF File line 0, File error line '' importing file 'doesNotExist.off'; WARNING: Cylinder arguments ambiguous: both "d" and "r1" specified; WARNING: Cylinder arguments ambiguous: both "r" and "r1" specified
+NEWWARN	testdata/scad/misc/errors-warnings-use.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/errors-warnings.scad	ERROR: OFF File line 0, File error line '' importing file 'doesNotExist.off'; WARNING: Cylinder arguments ambiguous: both "d" and "r1" specified; WARNING: Cylinder arguments ambiguous: both "r" and "r1" specified
+NEWWARN	testdata/scad/misc/escape-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/expression-evaluation-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/expression-precedence.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/expression-shortcircuit-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/for-c-style-infinite-loop.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/function-scope.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown variable "x"
+NEWWARN	testdata/scad/misc/include test6.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/include-overwrite-after.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/include-overwrite-before.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/include-overwrite-main.scad	ERROR: Current top level object is empty.; WARNING: "after" was assigned on line 15 of "include-overwrite-main.scad" but was overwritten; WARNING: "overwriteInuse" was assigned on line 1 of "include-overwrite-use.scad" but was overwritten
+NEWWARN	testdata/scad/misc/include-overwrite-use.scad	ERROR: Current top level object is empty.; WARNING: "overwriteInuse" was assigned on line 1 but was overwritten
+NEWWARN	testdata/scad/misc/include-recursive-test.scad	ERROR: Current top level object is empty.; WARNING: Can't find include file '..include-recursive-test.scad'.; WARNING: Can't find include file 'include-recursive-test.scad'.
+NEWWARN	testdata/scad/misc/include-test5.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/intersection-prune-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/isbool-test.scad	ERROR: Current top level object is empty.; WARNING: is_bool() number of parameters does not match: expected 1, found 0; WARNING: is_bool() number of parameters does not match: expected 1, found 3
+NEWWARN	testdata/scad/misc/islist-test.scad	ERROR: Current top level object is empty.; WARNING: is_list() number of parameters does not match: expected 1, found 0; WARNING: is_list() number of parameters does not match: expected 1, found 2
+NEWWARN	testdata/scad/misc/isnum-test.scad	ERROR: Current top level object is empty.; WARNING: is_num() number of parameters does not match: expected 1, found 0; WARNING: is_num() number of parameters does not match: expected 1, found 3
+NEWWARN	testdata/scad/misc/isstring-test.scad	ERROR: Current top level object is empty.; WARNING: is_string() number of parameters does not match: expected 1, found 0; WARNING: is_string() number of parameters does not match: expected 1, found 3
+NEWWARN	testdata/scad/misc/isundef-test.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown variable "$a"; WARNING: Ignoring unknown variable "a"
+NEWWARN	testdata/scad/misc/localfiles-test.scad	WARNING: unexpected argument "file"
+NEWWARN	testdata/scad/misc/localfiles_dir/localfiles-compatibility-test.scad	WARNING: Can't open DXF file 'localfile.dxf'!; WARNING: Can't open DXF file 'localfile.dxf'.; WARNING: The file 'localfile.dat' couldn't be opened.
+NEWWARN	testdata/scad/misc/localfiles_dir/localfiles_module.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/localfiles_dir/localfiles_subdir/localfiles_submodule.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/lookup-tests.scad	ERROR: Current top level object is empty.; WARNING: lookup() parameter could not be converted: argument 0: expected number, found undefined (undef)
+NEWWARN	testdata/scad/misc/nbsp-latin1-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/nbsp-utf8-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/no-break-space-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/null-polygons.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'import_dxf'; WARNING: argument "height" overrides positional argument
+NEWWARN	testdata/scad/misc/operators-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/ord-tests.scad	ERROR: Current top level object is empty.; WARNING: ord() number of parameters does not match: expected 1, found 0; WARNING: ord() number of parameters does not match: expected 1, found 2
+NEWWARN	testdata/scad/misc/override.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/parent_module-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/parser-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/range-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/recursion-test-function.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/recursion-test-function2.scad	ERROR: Current top level object is empty.; TRACE: assignment to "a"
+NEWWARN	testdata/scad/misc/recursion-test-function3.scad	ERROR: Current top level object is empty.; TRACE:   *** Excluding 8164 frames ***; TRACE: called by 'echo'
+NEWWARN	testdata/scad/misc/recursion-test-module.scad	ERROR: Current top level object is empty.; TRACE:   *** Excluding 13035 frames ***; TRACE: call of 'crash()'
+NEWWARN	testdata/scad/misc/recursion-test-vector.scad	ERROR: Current top level object is empty.; ERROR: Stack exhausted while trying to convert a vector to EchoString; TRACE:   *** Excluding 13035 frames ***
+NEWWARN	testdata/scad/misc/scope-assignment-tests.scad	ERROR: Current top level object is empty.; WARNING: "e" was assigned on line 49 but was overwritten; WARNING: "f" was assigned on line 58 but was overwritten
+NEWWARN	testdata/scad/misc/search-tests-unicode.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/search-tests.scad	WARNING: "vTable1" was assigned on line 29 but was overwritten
+NEWWARN	testdata/scad/misc/special-consts.scad	WARNING: Ignoring unknown variable "$customSpecialVariable"; WARNING: Ignoring unknown variable "c"; WARNING: Unable to convert [undef:...:undef] to a range
+NEWWARN	testdata/scad/misc/string-indexing.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/string-test.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/string-unicode.scad	ERROR: Can't parse file 'string-unicode.scad'!; ERROR: Parser error: syntax error
+NEWWARN	testdata/scad/misc/størrelse.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/errors-warnings-incuse.scad	WARNING: Ignoring unknown variable "xyz"
+NEWWARN	testdata/scad/misc/sub1/included.scad	ERROR: Current top level object is empty.; WARNING: Can't find include file 'not_exist.scad'.
+NEWWARN	testdata/scad/misc/sub1/included2.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/include-test4.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/sub4/include-test2.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/sub4/include-test3.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/sub4/use-test2.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/sub4/use-test3.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub1/sub2/sub3/use-test4.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub2/incuse.scad	WARNING: Ignoring unknown variable "xyz"
+NEWWARN	testdata/scad/misc/sub2/test7.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/sub2/useuse.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/tail-recursion-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/unicode-tests.scad	ERROR: Current top level object is empty.; WARNING: Undefined escape sequence
+NEWWARN	testdata/scad/misc/use test6.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/use-test5.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/utf8-tests-inc.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/utf8-tests-use.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/utf8-tests.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/value-reassignment-tests.scad	ERROR: Current top level object is empty.; WARNING: "myval" was assigned on line 5 but was overwritten; WARNING: Ignoring unknown variable "i"
+NEWWARN	testdata/scad/misc/value-reassignment-tests2.scad	ERROR: Current top level object is empty.; WARNING: "myval" was assigned on line 5 but was overwritten
+NEWWARN	testdata/scad/misc/variable-scope-sub.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/misc/variable-scope-tests.scad	ERROR: Current top level object is empty.; WARNING: Ignoring unknown module 'assign'; WARNING: Ignoring unknown variable "a"
+NEWWARN	testdata/scad/nef3/nef3_broken.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/redefinition/redefinition.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/stl/stl-import-invalidvertex.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/stl/stl-import-toomanyvertices.scad	ERROR: Current top level object is empty.
+NEWWARN	testdata/scad/stl/stl-import-unparseable.scad	ERROR: Current top level object is empty.
