@@ -6,7 +6,7 @@ When called with the <code>-o</code> option, OpenSCAD does not start the GUI. It
 
 Use <code>-o -</code> to write to standard output. There is no file extension then, so also give <code>--export-format</code>, for example <code>openscad -o - --export-format off model.scad</code>. Use <code>-</code> as the input file name to read the model from standard input.
 
-Older versions also accepted <code>-s</code> and <code>-x</code> (deprecated aliases for STL and DXF output). 2026.11 no longer has them; use <code>-o</code>.
+Older versions also accepted <code>-s</code> and <code>-x</code> (deprecated aliases for STL and DXF output). 2026.12 no longer has them; use <code>-o</code>.
 
 If the option <code>-d</code> is given in addition to an export command, all files accessed while building the mesh are written in the argument of <code>-d</code> in the syntax of a Makefile.
 

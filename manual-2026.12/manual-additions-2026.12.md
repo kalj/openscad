@@ -1,4 +1,4 @@
-# Wikibooks manual: missing language and command-line items for 2026.11
+# Wikibooks manual: missing language and command-line items for 2026.12
 
 Part 3 of the manual work (section C of the survey, except the GUI items). Each item gives the page, where it goes,
 and the wikitext. Behaviour was tested on master (2e351bd) unless noted, and rechecked on master 4330fa9 (2026-12-19).
@@ -16,7 +16,7 @@ enclosed in square brackets. Variables are replaced by their values." (line 341)
 
 ```
 A trailing comma after the last element is allowed: <code>[1, 2, 3,]</code> is the same as <code>[1, 2, 3]</code>.
-The same goes for argument and parameter lists and <code>let()</code>. {{requires|2026.11}} Empty elements, as in
+The same goes for argument and parameter lists and <code>let()</code>. {{requires|2026.12}} Empty elements, as in
 <code>[1,,2]</code> or <code>f(1,,2)</code>, are a syntax error. Versions up to 2021.01 silently ignored them.
 ```
 
@@ -28,7 +28,7 @@ The same goes for argument and parameter lists and <code>let()</code>. {{require
 underscores [a-zA-Z0-9_]. High_ASCII and Unicode characters are not allowed." is wrong now. Replace it with:
 
 ```
-See [[OpenSCAD User Manual/Named Objects|Named Objects]] for which names are valid. {{requires|2026.11}} Names may
+See [[OpenSCAD User Manual/Named Objects|Named Objects]] for which names are valid. {{requires|2026.12}} Names may
 contain non-ASCII letters, following Unicode Standard Annex #31, for example <code>größe = 3;</code>. Up to 2021.01 only
 <code>[a-zA-Z0-9_]</code> were allowed.
 ```
@@ -37,7 +37,7 @@ Line 203 ("'''Before Development snapshot''', variable names can begin with digi
 Replace with:
 
 ```
-'''Up to 2021.01''', variable names can begin with digits. {{requires|2026.11}} Names starting with <code>0x</code>
+'''Up to 2021.01''', variable names can begin with digits. {{requires|2026.12}} Names starting with <code>0x</code>
 followed by hexadecimal digits are hexadecimal constants, and other names beginning with a digit are deprecated and
 give a warning. They will stop working in a future release.
 ```
@@ -53,7 +53,7 @@ backslash is dropped and the rest is kept (`"\x80"` becomes `x80`). `\x00` and `
 
 ```
 Any other character after a backslash is an undefined escape sequence. The backslash is dropped and the character is
-kept, so <code>"\q"</code> is <code>"q"</code>. {{requires|2026.11}} This gives a warning, as does a <code>\x</code>,
+kept, so <code>"\q"</code> is <code>"q"</code>. {{requires|2026.12}} This gives a warning, as does a <code>\x</code>,
 <code>\u</code> or <code>\U</code> escape with too few or invalid digits, or a <code>\x</code> escape above
 <code>\x7f</code>.
 ```
@@ -62,7 +62,7 @@ kept, so <code>"\q"</code> is <code>"q"</code>. {{requires|2026.11}} This gives 
 is just deleted and the character is passed to the output untouched."). Append:
 
 ```
-{{requires|2026.11}} This gives an "Undefined escape sequence" warning.
+{{requires|2026.12}} This gives an "Undefined escape sequence" warning.
 ```
 
 Line 19 ("... escaped codes \x80 and greater are rendered as literal text."). Replace with:
@@ -70,7 +70,7 @@ Line 19 ("... escaped codes \x80 and greater are rendered as literal text."). Re
 ```
 As seen in this image, ASCII (NUL), the null character, is drawn as a space ("&nbsp;"). Escaped codes \x80 and greater
 are not supported: the backslash is dropped and the rest is shown as literal text (<code>"\x80"</code> becomes
-<code>x80</code>). {{requires|2026.11}} This gives a warning.
+<code>x80</code>). {{requires|2026.12}} This gives a warning.
 ```
 
 ## 4. offset() with both r and delta
@@ -80,7 +80,7 @@ Tested: `offset(r=1, delta=1)` gives `WARNING: Ignoring "delta" argument as "r" 
 **Transformations**, offset parameters, after the "delta specifies ..." bullet (line 735). Add:
 
 ```
-:Give either r or delta, not both. If both are given, r is used and delta is ignored. {{requires|2026.11}} This gives a warning.
+:Give either r or delta, not both. If both are given, r is used and delta is ignored. {{requires|2026.12}} This gives a warning.
 ```
 
 ## 5. Children passed to modules that don't take any
@@ -91,7 +91,7 @@ never calls children() does *not* warn; its children are silently ignored, as be
 **User-Defined Functions and Modules**, section "Children" (line 296), at the end of the section's introduction. Add:
 
 ```
-Children given to a module that doesn't use them are ignored. {{requires|2026.11}} For built-in modules that take no
+Children given to a module that doesn't use them are ignored. {{requires|2026.12}} For built-in modules that take no
 children, such as <code>cube()</code> or <code>sphere()</code>, this gives a warning, e.g.
 <code>cube(1) sphere(1);</code> warns "module cube() does not support child modules". User-defined modules that never
 call children() don't warn.
@@ -114,14 +114,14 @@ with
 
 ```
 This is the file that contains the <code>import()</code> call, even when that file is included or used by another
-file. {{requires|2026.11}} Up to 2021.01, if the file wasn't found there, OpenSCAD also looked in the folder of the
+file. {{requires|2026.12}} Up to 2021.01, if the file wasn't found there, OpenSCAD also looked in the folder of the
 main file. That fallback is gone; use a path relative to the file containing the <code>import()</code>.
 ```
 
 **Importing Geometry/Surface Module**, line 30 (filename parameter). Append:
 
 ```
-A relative path is resolved relative to the file that contains the <code>surface()</code> call. {{requires|2026.11}}
+A relative path is resolved relative to the file that contains the <code>surface()</code> call. {{requires|2026.12}}
 There is no longer a fallback to the main file's folder.
 ```
 
@@ -131,7 +131,7 @@ There is no longer a fallback to the main file's folder.
 [0:100]."). Add:
 
 ```
-8-bit and 16-bit PNG images are supported. {{requires|2026.11}} 16-bit images keep their full precision (65536 gray
+8-bit and 16-bit PNG images are supported. {{requires|2026.12}} 16-bit images keep their full precision (65536 gray
 levels). Earlier versions reduced them to 8 bits (256 levels), which gives visible steps on smooth height maps.
 ```
 
@@ -144,7 +144,7 @@ Tested: with `--camera=1,2,3,10,20,30,500` they are `[10,20,30]`, `[1,2,3]`, 500
 **Other Language Features**, section "Viewport: $vpr, ...", after the list (line 172). Add:
 
 ```
-{{requires|2026.11}} When run from the command line, they are set from <code>--camera</code> (both camera types), or
+{{requires|2026.12}} When run from the command line, they are set from <code>--camera</code> (both camera types), or
 to the default view if <code>--camera</code> is not given. This applies to every export format, so a script can, for
 example, echo or adapt to the camera used for a PNG export.
 ```
@@ -162,7 +162,7 @@ at build time, and then uses EGL for PNG export by default.
 **Using OpenSCAD in a command line environment**, section "Camera and image output", at the end. Add:
 
 ```
-{{requires|2026.11}} On Linux, PNG export no longer needs an X server: OpenSCAD uses EGL to render off-screen, so
+{{requires|2026.12}} On Linux, PNG export no longer needs an X server: OpenSCAD uses EGL to render off-screen, so
 <code>xvfb-run</code> is not needed on headless machines. This needs a working EGL driver, such as Mesa's. Older
 versions needed a display, for example <code>xvfb-run openscad -o out.png model.scad</code>.
 ```
@@ -180,7 +180,7 @@ the existing range warnings.
 **Transformations**, section "color", after the parameter descriptions (after the `alpha` entry). Add:
 
 ```
-{{requires|2026.11}} If <code>c</code> is a list that is not 3 or 4 numbers (for example <code>[0.5]</code> or
+{{requires|2026.12}} If <code>c</code> is a list that is not 3 or 4 numbers (for example <code>[0.5]</code> or
 <code>[1, "x", 0]</code>), or contains <code>nan</code> or <code>inf</code>, OpenSCAD gives a warning and leaves the color
 unchanged, the same as for an unknown color name. Up to 2021.01 short lists were padded with 1.0, so
 <code>color([0.5])</code> gave a light cyan. A <code>c</code> that is neither a string nor a list, and an

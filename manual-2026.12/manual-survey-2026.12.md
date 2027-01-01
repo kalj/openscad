@@ -1,4 +1,4 @@
-# OpenSCAD manual vs. 2026.11: page-by-page list
+# OpenSCAD manual vs. 2026.12: page-by-page list
 
 Source: the raw wikitext of all 104 non-redirect pages under "OpenSCAD User Manual/" on en.wikibooks.org, fetched 2026-12-09, compared with releases/next.md and the behaviour of master (444a80e).
 
@@ -6,7 +6,7 @@ Pages under the old dated titles (OBS2015, LABoyd2, 150919, ...) are ignored.
 
 ## A. Retag only: already documented, still marked as "Development snapshot"
 
-Replace `{{requires|Development snapshot}}` (and the variants below) with `{{requires|2026.11}}`. Where the page says "Before Development snapshot ... In Development snapshot ...", reword to "Before 2026.11 ... Since 2026.11 ...".
+Replace `{{requires|Development snapshot}}` (and the variants below) with `{{requires|2026.12}}`. Where the page says "Before Development snapshot ... In Development snapshot ...", reword to "Before 2026.12 ... Since 2026.12 ...".
 
 | Page | Line(s) | Feature |
 |---|---|---|
@@ -23,21 +23,21 @@ Replace `{{requires|Development snapshot}}` (and the variants below) with `{{req
 | Transformations | 784 | (probably fill() or the color list; check) |
 | Type Test Functions | 131 | (probably is_object(); check) |
 | Tips and Tricks | 332 | textmetrics example |
-| Objects | 11, 209 | marked `{{Requires|Dev Snapshot 2025.07.11 or later}}`, should be 2026.11 |
-| Data Types Values Constants | 12 | `{{Requires|2025.07.11}}` for objects, should be 2026.11 |
+| Objects | 11, 209 | marked `{{Requires|Dev Snapshot 2025.07.11 or later}}`, should be 2026.12 |
+| Data Types Values Constants | 12 | `{{Requires|2025.07.11}}` for objects, should be 2026.12 |
 | Input Devices | 19 | "The input driver is currently part of the current development snapshots and nightly builds", now in a release |
 
-## B. Wrong for 2026.11: needs correcting
+## B. Wrong for 2026.12: needs correcting
 
 1. **Objects**, line 13: "Objects are currently experimental and so must be enabled in Edit > Preferences > Features". `object()` is no longer experimental (it isn't in master's `--enable` list). Remove the note.
 2. **Tips and Tricks**, line 334: "Requires enabling the experimental textmetrics feature". It's no longer experimental. Remove.
 3. **Importing Geometry**, "filename" and "layername" are marked `goneafter=dev snapshot`. They have **not** been removed: master still accepts them, with a deprecation warning. Either drop `goneafter=` or remove them in the code first (see the deprecations comment on the release checklist).
-4. **Importing Geometry**, `import_dxf` / `import_stl` sections (lines 98-111) and the subpages **Importing Geometry/import stl** and **Importing Geometry/import dxf**: these modules are removed. Mark them as removed in 2026.11, or delete them. The subpages already use the template's `goneafter=dev snapshot`; that should become `goneafter=2021.01` or whatever value the template expects for "last release that had it".
+4. **Importing Geometry**, `import_dxf` / `import_stl` sections (lines 98-111) and the subpages **Importing Geometry/import stl** and **Importing Geometry/import dxf**: these modules are removed. Mark them as removed in 2026.12, or delete them. The subpages already use the template's `goneafter=dev snapshot`; that should become `goneafter=2021.01` or whatever value the template expects for "last release that had it".
 5. **Constructed Solids** (polyhedron): `triangles=` is still described as deprecated. It's removed; mark it with `goneafter=` like the import pages.
 6. **Conditional and Iterator Functions**, line 334: `assign()` is marked deprecated. It's removed; mark it with `goneafter=` like the import pages. Same for `child()` if it's mentioned anywhere (I didn't find it).
 7. **Export**: lists AMF, which is removed. It's missing OBJ, VRML (.wrl), POV-Ray (.pov) and the 3MF/PDF export options. PDF is no longer "A4 size only": paper size (A6 to A3, Letter, Legal, Tabloid) and orientation are export options (`-O export-pdf/paper-size=...`).
 8. **Using OpenSCAD in a command line environment**:
-   - The `--help` dump is from "DEV/nightly 2025.08.17". It still shows `--animate_sharding`, `-s`/`-x` and `amf` in the format list, and lacks `--animate-sharding`, `--import-unlimit` and `--reset-window-settings`. Replace it with the 2026.11 output (I can generate it from master).
+   - The `--help` dump is from "DEV/nightly 2025.08.17". It still shows `--animate_sharding`, `-s`/`-x` and `amf` in the format list, and lacks `--animate-sharding`, `--import-unlimit` and `--reset-window-settings`. Replace it with the 2026.12 output (I can generate it from master).
    - Line 221: "Some versions use -s/-d/-o to determine the output file format" (`-s`/`-x` are removed).
    - Line 223: "Multiple output files are not supported". Several `-o` options are supported now.
    - Line 237: "--render ... to output the full render, with CGAL". The backend is Manifold by default now; `--render=force` and `--backend` aren't explained.
@@ -46,7 +46,7 @@ Replace `{{requires|Development snapshot}}` (and the variants below) with `{{req
 ## C. Missing: new text needed
 
 Language and geometry:
-- **Breaking change: extra commas** (`[1,,2]`, `foo(1,,2)`) are now errors. Nothing in the manual mentions this. Suggest a line in General (syntax) or in a "Changes in 2026.11" note.
+- **Breaking change: extra commas** (`[1,,2]`, `foo(1,,2)`) are now errors. Nothing in the manual mentions this. Suggest a line in General (syntax) or in a "Changes in 2026.12" note.
 - **Import paths**: imported files are no longer looked up in the document root as a fallback. Not mentioned (Importing Geometry, Include Statement).
 - **surface()**: 16-bit PNG heightmaps keep full precision. Not mentioned (Importing Geometry/Surface Module).
 - **Non-ASCII identifiers** (Unicode Annex 31): Characters Strings and Named Objects mention Annex 31, but the General page's naming rules should say identifiers may be non-ASCII; please check.
